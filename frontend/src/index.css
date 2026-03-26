@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-primary: #00b137;
+  --color-secondary: #ff3269;
+  --color-brand-yellow: #fddc33;
+  --color-dark-bg: #111b21;
+  --color-dark-panel: #202c33;
+  --color-dark-border: #222d34;
+  --color-dark-text: #e9edef;
+  --color-dark-text-muted: #8696a0;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+body {
+  @apply bg-white text-gray-900 transition-colors duration-300 dark:bg-[var(--color-dark-bg)] dark:text-[var(--color-dark-text)];
+}
+
+.card {
+  @apply bg-white rounded-xl shadow-sm border border-gray-100 transition-all hover:shadow-md dark:bg-[var(--color-dark-panel)] dark:border-[var(--color-dark-border)];
+}
+
+.btn-primary {
+  @apply bg-primary text-white font-semibold py-2 px-4 rounded-lg hover:bg-primary/90 transition-colors disabled:opacity-50 dark:bg-primary/90 dark:hover:bg-primary;
+}
+
+.btn-secondary {
+  @apply bg-secondary text-white font-semibold py-2 px-4 rounded-lg hover:bg-secondary/90 transition-colors disabled:opacity-50 dark:bg-secondary/90 dark:hover:bg-secondary;
+}
+
+.input {
+  @apply w-full border border-gray-200 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent dark:bg-[var(--color-dark-bg)] dark:border-[var(--color-dark-border)] dark:text-white dark:focus:ring-primary placeholder:dark:text-[var(--color-dark-text-muted)];
+}
+
+/* Custom scrollbar for Blinkit style */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
