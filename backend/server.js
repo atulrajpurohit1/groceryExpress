@@ -17,7 +17,7 @@ connectDB();
 const app = express();
 
 app.use(cors({
-  origin: "https://groceryexpress-3.onrender.com",
+  origin: "https://groceryexpress25.onrender.com",
   credentials: true
 }));
 app.use(express.json());
