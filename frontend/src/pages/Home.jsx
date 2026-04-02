@@ -49,7 +49,7 @@ const Home = () => {
       setTotalPages(response.data.totalPages || 1);
     } catch (err) {
       if (!err.response) {
-        setError("Cannot connect to the backend server. Please check if the server is running on http://localhost:5000.");
+        setError("Cannot connect to the backend server. Please check your internet connection or if the server is offline.");
       } else {
         setError("Failed to load products. Server responded with an error.");
       }

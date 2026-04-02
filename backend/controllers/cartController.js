@@ -1,21 +1,24 @@
-import Cart from '../models/cartModel.js';
+import Cart from "../models/Cart.js";
+import Product from "../models/Product.js";
 
 // add to cart
 export const addToCart = async (req, res) => {
   try {
     const { userId, productId, quantity } = req.body;
-
+    
+    // Check if item already exists in cart for this user
     let cartItem = await Cart.findOne({ user: userId, product: productId });
     
     if (cartItem) {
-      cartItem.quantity += quantity;
+      cartItem.quantity += Number(quantity);
       await cartItem.save();
     } else {
-      cartItem = await Cart.create({
+      cartItem = new Cart({
         user: userId,
         product: productId,
-        quantity
+        quantity: Number(quantity)
       });
+      await cartItem.save();
     }
 
     res.status(201).json(cartItem);
@@ -24,29 +27,16 @@ export const addToCart = async (req, res) => {
   }
 }
 
-// get to cart
+// get cart
 export const getToCart = async (req, res) => {
   try {
-    const cart = await Cart.find({ user: req.params.userId }).populate("product");
+    const { userId } = req.params;
+    const items = await Cart.find({ user: userId }).populate("product");
     
-    const uniqueItems = {};
-    for (const item of cart) {
-      if (!item.product) {
-        await Cart.findByIdAndDelete(item._id);
-        continue;
-      }
-      const prodId = item.product._id.toString();
-      if (uniqueItems[prodId]) {
-        uniqueItems[prodId].quantity += item.quantity;
-        await uniqueItems[prodId].save();
-        await Cart.findByIdAndDelete(item._id);
-      } else {
-        uniqueItems[prodId] = item;
-      }
-    }
+    // Filter out items where product no longer exists (though Mongoose usually returns null for populate)
+    const validItems = items.filter(item => item.product !== null);
 
-    const finalCart = await Cart.find({ user: req.params.userId }).populate("product");
-    res.json({ items: finalCart });
+    res.json({ items: validItems });
   } catch (err) {
     return res.status(500).json({ message: err.message });
   }
@@ -55,12 +45,20 @@ export const getToCart = async (req, res) => {
 // update cart quantity
 export const updateToCart = async (req, res) => {
   try {
-    const updatedCart = await Cart.findByIdAndUpdate(
-      req.params.id,
-      { quantity: req.body.quantity },
-      { new: true }
+    const { id } = req.params;
+    const { quantity } = req.body;
+    
+    const cartItem = await Cart.findByIdAndUpdate(
+        id,
+        { quantity: Number(quantity) },
+        { new: true }
     ).populate("product");
-    res.json(updatedCart);
+    
+    if (!cartItem) {
+        return res.status(404).json({ message: "Cart item not found" });
+    }
+
+    res.json(cartItem);
   } catch (err) {
     return res.status(500).json({ message: err.message });
   }
@@ -69,7 +67,10 @@ export const updateToCart = async (req, res) => {
 // remove from cart
 export const removeToCart = async (req, res) => {
   try {
-    await Cart.findByIdAndDelete(req.params.id);
+    const deletedItem = await Cart.findByIdAndDelete(req.params.id);
+    if (!deletedItem) {
+        return res.status(404).json({ message: "Cart item not found" });
+    }
     res.json({ message: "Removed from cart successfully" });
   } catch (err) {
     return res.status(500).json({ message: err.message });

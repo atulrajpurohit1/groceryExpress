@@ -1,13 +1,14 @@
-import User from "../models/userModel.js";
+import User from "../models/User.js";
 import bcrypt from 'bcryptjs';
 import jwt from "jsonwebtoken";
 
 export const userRegister = async (req,res)=>{
     try{
         const {name,email,password}= req.body;
-        const isExist = await User.findOne({email});
+        
+        const existingUser = await User.findOne({ email });
 
-        if(isExist){
+        if(existingUser){
             return res.status(500).json({message:"user already exist"});
         }
 
@@ -15,12 +16,14 @@ export const userRegister = async (req,res)=>{
 
         const role = req.body.adminSecret === process.env.ADMIN_SECRET ? "admin" : "user";
 
-        const user = await User.create({
+        const user = new User({
             name,
             email,
             password: hashedPassword,
             role
         });
+
+        await user.save();
 
         res.status(201).json({
             user: {
@@ -31,14 +34,10 @@ export const userRegister = async (req,res)=>{
             }
         });
 
-
-
     }catch(err){
         return res.status(401).json({message:err.message});
     }
 };
-
-
 
 // User login 
 
@@ -46,21 +45,20 @@ export const userLogin = async (req,res)=>{
     try{
         const {email,password}=req.body;
 
-        const user = await User.findOne({email});
+        const user = await User.findOne({ email });
 
         if (!user) {
             return res.status(404).json({ message: "User not Found" });
         }
 
-        const isMatch = await bcrypt.compare(password,user.password);
-
+        const isMatch = await bcrypt.compare(password, user.password);
 
         if(!isMatch){
             return res.status(500).json({message:"Invalid Password"});
         }
 
         const token = jwt.sign(
-            {id:user._id},
+            {id: user._id},
             process.env.JWT_SECRET,
             {expiresIn:"7d"}
         )
@@ -68,10 +66,10 @@ export const userLogin = async (req,res)=>{
         res.json({
             token,
             user:{
-                id:user._id,
-                name:user.name,
-                email:user.email,
-                role:user.role
+                id: user._id,
+                name: user.name,
+                email: user.email,
+                role: user.role
             }
         });
 
@@ -79,6 +77,3 @@ export const userLogin = async (req,res)=>{
         return res.status(500).json({message:err.message});
     }
 }
-
-
-
