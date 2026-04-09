@@ -27,15 +27,15 @@ const Register = () => {
     <div className="max-w-md mx-auto py-12 px-4 shadow-2xl shadow-gray-200/50 rounded-[2.5rem] bg-white border border-gray-100 mt-10 relative overflow-hidden group">
       {/* Background Decorative Element */}
       <div className="absolute -top-24 -left-24 w-48 h-48 bg-primary/5 rounded-full blur-3xl group-hover:bg-primary/10 transition-colors duration-700"></div>
-      
+
       <div className="relative z-10">
         <div className="w-20 h-20 bg-primary/10 rounded-3xl flex items-center justify-center mx-auto mb-8 rotate-[-3deg] shadow-inner shadow-primary/5">
           <UserPlus className="w-10 h-10 text-primary" />
         </div>
-        
+
         <h2 className="text-4xl font-black mb-2 text-center text-gray-900 tracking-tight">Join Us today!</h2>
         <p className="text-center text-gray-500 font-medium mb-10 italic">Freshness is just a few clicks away.</p>
-        
+
         <form onSubmit={handleSubmit} className="space-y-6">
           <div className="space-y-2">
             <label className="text-xs font-black text-gray-400 uppercase tracking-widest ml-1">Full Name</label>
@@ -66,7 +66,7 @@ const Register = () => {
               />
             </div>
           </div>
-          
+
           <div className="space-y-2">
             <label className="text-xs font-black text-gray-400 uppercase tracking-widest ml-1">Create Password</label>
             <div className="relative">
@@ -95,14 +95,14 @@ const Register = () => {
               />
             </div>
           </div>
-          
-          <button 
-            type="submit" 
+
+          <button
+            type="submit"
             disabled={isLoading}
             className="btn-primary w-full py-5 rounded-2xl flex items-center justify-center gap-3 text-xl shadow-xl shadow-primary/20 active:scale-95 transition-all relative overflow-hidden"
           >
             {isLoading ? (
-               <div className="w-6 h-6 border-4 border-white border-t-transparent rounded-full animate-spin"></div>
+              <div className="w-6 h-6 border-4 border-white border-t-transparent rounded-full animate-spin"></div>
             ) : (
               <>
                 <span>Create Account</span>
@@ -111,7 +111,7 @@ const Register = () => {
             )}
           </button>
         </form>
-        
+
         <div className="mt-8 text-center bg-gray-50/50 p-4 rounded-2xl border border-gray-100">
           <p className="text-sm text-gray-600 font-medium italic">
             Already a member? <Link to="/login" className="text-primary font-black underline decoration-2 underline-offset-4 hover:text-primary/80 transition-colors tracking-tight">Log In here</Link>
@@ -119,8 +119,8 @@ const Register = () => {
         </div>
 
         <div className="mt-8 flex items-center justify-center gap-2 text-primary">
-           <ShieldCheck className="w-4 h-4" />
-           <span className="text-[10px] font-black uppercase tracking-[0.2em]">100% Data Privacy</span>
+          <ShieldCheck className="w-4 h-4" />
+          <span className="text-[10px] font-black uppercase tracking-[0.2em]">100% Data Privacy</span>
         </div>
       </div>
     </div>

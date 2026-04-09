@@ -40,11 +40,21 @@ const Checkout = () => {
         userId: user.id,
         items: checkoutItems.map((item) => ({
           productId: item.product.id,
+          name: item.product.name, // Added missing required field
           quantity: item.quantity,
           price: item.product.price,
         })),
         totalAmount: checkoutTotal,
-        shippingAddress: `${address.street}, ${address.city}, ${address.state} - ${address.zipCode}`,
+        shippingAddress: {
+          street: address.street,
+          city: address.city,
+          state: address.state,
+          zipCode: address.zipCode,
+        },
+        paymentDetails: {
+          method: paymentMethod,
+          status: paymentMethod === "COD" ? "Pending" : "Completed"
+        },
         phone: address.phone,
       };
 
@@ -91,7 +101,7 @@ const Checkout = () => {
                     required
                     value={address.street}
                     onChange={handleInputChange}
-                    className="input py-3 md:py-4 bg-gray-50 border-gray-200 focus:bg-white"
+                    className="input pl-4 py-3 md:py-4 bg-gray-50 border-gray-200 focus:bg-white"
                     placeholder="House No, Building Name, Street"
                   />
                 </div>
@@ -103,7 +113,7 @@ const Checkout = () => {
                     required
                     value={address.city}
                     onChange={handleInputChange}
-                    className="input py-3 md:py-4 bg-gray-50 border-gray-200 focus:bg-white"
+                    className="input pl-4 py-3 md:py-4 bg-gray-50 border-gray-200 focus:bg-white"
                     placeholder="City"
                   />
                 </div>
@@ -115,7 +125,7 @@ const Checkout = () => {
                     required
                     value={address.zipCode}
                     onChange={handleInputChange}
-                    className="input py-3 md:py-4 bg-gray-50 border-gray-200 focus:bg-white"
+                    className="input pl-4 py-3 md:py-4 bg-gray-50 border-gray-200 focus:bg-white"
                     placeholder="6-digit ZIP"
                   />
                 </div>
@@ -127,7 +137,7 @@ const Checkout = () => {
                     required
                     value={address.state}
                     onChange={handleInputChange}
-                    className="input py-3 md:py-4 bg-gray-50 border-gray-200 focus:bg-white"
+                    className="input pl-4 py-3 md:py-4 bg-gray-50 border-gray-200 focus:bg-white"
                     placeholder="State"
                   />
                 </div>
@@ -139,7 +149,7 @@ const Checkout = () => {
                     required
                     value={address.phone}
                     onChange={handleInputChange}
-                    className="input py-3 md:py-4 bg-gray-50 border-gray-200 focus:bg-white"
+                    className="input pl-4 py-3 md:py-4 bg-gray-50 border-gray-200 focus:bg-white"
                     placeholder="10-digit Mobile"
                   />
                 </div>

@@ -176,19 +176,19 @@ const AdminProducts = () => {
               <div className="grid md:grid-cols-2 gap-6">
                  <div className="md:col-span-2">
                    <label className="block text-xs font-black text-gray-400 uppercase tracking-widest mb-2 italic">Product Full Name</label>
-                   <input type="text" name="name" required value={formData.name} onChange={handleInputChange} className="input py-3.5 bg-gray-50 border-gray-100 focus:bg-white" placeholder="e.g. Organic Red Tomatoes" />
+                   <input type="text" name="name" required value={formData.name} onChange={handleInputChange} className="input pl-4 py-3.5 bg-gray-50 border-gray-100 focus:bg-white" placeholder="e.g. Organic Red Tomatoes" />
                  </div>
                   <div>
                     <label className="block text-xs font-black text-gray-400 uppercase tracking-widest mb-2 italic">Unit Price (₹)</label>
-                    <input type="number" name="price" required value={formData.price} onChange={handleInputChange} className="input py-3.5 bg-gray-50 border-gray-100 focus:bg-white" placeholder="0.00" />
+                    <input type="number" name="price" required value={formData.price} onChange={handleInputChange} className="input pl-4 py-3.5 bg-gray-50 border-gray-100 focus:bg-white" placeholder="0.00" />
                   </div>
                   <div>
                     <label className="block text-xs font-black text-gray-400 uppercase tracking-widest mb-2 italic">Old Price (₹ - Optional)</label>
-                    <input type="number" name="oldPrice" value={formData.oldPrice} onChange={handleInputChange} className="input py-3.5 bg-gray-50 border-gray-100 focus:bg-white" placeholder="0.00" />
+                    <input type="number" name="oldPrice" value={formData.oldPrice} onChange={handleInputChange} className="input pl-4 py-3.5 bg-gray-50 border-gray-100 focus:bg-white" placeholder="0.00" />
                   </div>
                   <div>
                     <label className="block text-xs font-black text-gray-400 uppercase tracking-widest mb-2 italic">Category Section</label>
-                    <select name="category" value={formData.category} onChange={handleInputChange} className="input py-3.5 bg-gray-50 border-gray-100 focus:bg-white font-bold">
+                    <select name="category" value={formData.category} onChange={handleInputChange} className="input pl-4 py-3.5 bg-gray-50 border-gray-100 focus:bg-white font-bold">
                       <option>Vegetables</option>
                       <option>Fruits</option>
                       <option>Dairy</option>
@@ -202,7 +202,7 @@ const AdminProducts = () => {
 
               <div>
                  <label className="block text-xs font-black text-gray-400 uppercase tracking-widest mb-2 italic">Description / Highlights</label>
-                 <textarea name="description" value={formData.description} onChange={handleInputChange} rows="3" className="input py-3 bg-gray-50 border-gray-100 focus:bg-white italic" placeholder="Describe freshness, origin, or usage..."></textarea>
+                 <textarea name="description" value={formData.description} onChange={handleInputChange} rows="3" className="input pl-4 py-3 bg-gray-50 border-gray-100 focus:bg-white italic" placeholder="Describe freshness, origin, or usage..."></textarea>
               </div>
 
               <div>

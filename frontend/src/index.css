@@ -31,7 +31,7 @@ body {
 }
 
 .input {
-  @apply w-full border border-gray-200 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent dark:bg-[var(--color-dark-bg)] dark:border-[var(--color-dark-border)] dark:text-white dark:focus:ring-primary placeholder:dark:text-[var(--color-dark-text-muted)];
+  @apply w-full border border-gray-200 rounded-lg py-2 pr-4 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent dark:bg-[var(--color-dark-bg)] dark:border-[var(--color-dark-border)] dark:text-white dark:focus:ring-primary placeholder:dark:text-[var(--color-dark-text-muted)];
 }
 
 /* Custom scrollbar for Blinkit style */

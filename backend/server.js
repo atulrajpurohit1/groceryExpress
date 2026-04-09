@@ -4,7 +4,7 @@ import cors from "cors";
 import connectDB from "./config/db.js";
 import authRoute from "./routes/authRoute.js";
 import productRoute from "./routes/productRoute.js";
-import cartRoute  from "./routes/cartRoute.js";
+import cartRoute from "./routes/cartRoute.js";
 import orderRoute from "./routes/orderRoute.js";
 import path from "path";
 import { fileURLToPath } from "url";
@@ -17,7 +17,11 @@ connectDB();
 const app = express();
 
 app.use(cors({
-  origin: "https://groceryexpress25.onrender.com",
+  origin: [
+    "https://groceryexpress25.onrender.com",
+    "http://localhost:5173",
+    "https://groceryexpress-3.onrender.com"
+  ],
   credentials: true
 }));
 app.use(express.json());
@@ -43,7 +47,7 @@ app.use((req, res) => {
   if (req.url.startsWith("/api")) {
     return res.status(404).json({ message: "API route not found" });
   }
-  
+
   // Otherwise, serve the frontend index.html
   res.sendFile(path.join(frontendDistPath, "index.html"), (err) => {
     if (err) {

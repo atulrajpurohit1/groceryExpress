@@ -2,7 +2,7 @@ import React from "react";
 import { Routes, Route, Link, useLocation } from "react-router-dom";
 import AdminProducts from "./AdminProducts";
 import AdminOrders from "./AdminOrders";
-import { LayoutDashboard, ShoppingBag, ClipboardList, ArrowLeft, BarChart3, TrendingUp, Users } from "lucide-react";
+import { LayoutDashboard, ShoppingBag, ClipboardList, ArrowLeft, ArrowRight, BarChart3, TrendingUp, Users } from "lucide-react";
 
 const AdminDashboard = () => {
   const location = useLocation();
